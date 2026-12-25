@@ -1,0 +1,105 @@
+# Локальный запуск:  docker compose up -d   →  http://localhost:8080
+# С локальным S3 (MinIO вместо reg.ru):  docker compose --profile s3 up -d
+name: mela
+
+x-app: &app
+  build: { context: ., dockerfile: docker/php/Dockerfile }
+  image: mela-php
+  volumes:
+    - .:/var/www/html
+  # Переменные окружения важнее .env — так один .env работает и в Docker, и без него
+  environment:
+    DB_HOST: postgres
+    DB_PORT: 5432
+    DB_DATABASE: mela
+    DB_USERNAME: mela
+    DB_PASSWORD: secret
+    REDIS_HOST: redis
+    REDIS_CLIENT: phpredis
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  app:
+    <<: *app
+    entrypoint: ["entrypoint"]
+    command: ["php-fpm"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/var/www/html/storage/.ready"]
+      interval: 3s
+      retries: 100
+
+  # Очередь: обработка фото (media) и прочее (default)
+  queue:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--queue=media,default", "--tries=3", "--memory=512", "--sleep=1"]
+    depends_on:
+      app: { condition: service_healthy }
+    restart: unless-stopped
+
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      app: { condition: service_healthy }
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["${APP_PORT:-8080}:80"]
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app: { condition: service_healthy }
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mela
+      POSTGRES_USER: mela
+      POSTGRES_PASSWORD: secret
+    # Наружу на 54320, чтобы не конфликтовать с локальным PostgreSQL (для DBeaver/psql: localhost:54320)
+    ports: ["${FORWARD_DB_PORT:-54320}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mela -d mela"]
+      interval: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--appendonly", "no"]
+    # Порт наружу не публикуем: приложению хватает внутренней сети docker, а локальный Redis на 6379 не мешает
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 30
+
+  # ---------- Локальный S3 (профиль s3): репетиция перед reg.ru ----------
+  minio:
+    profiles: [s3]
+    image: minio/minio
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/data]
+
+  minio-init:
+    profiles: [s3]
+    image: minio/mc
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 minioadmin minioadmin; do sleep 1; done;
+      mc mb -p local/mela;
+      mc anonymous set download local/mela;
+      echo 'MinIO bucket mela ready';
+      "
+
+volumes:
+  pgdata:
+  miniodata:
