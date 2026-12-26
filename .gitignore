@@ -1,6 +1,17 @@
 /vendor
 /node_modules
 /public/storage
-/storage/*.key
 .env
-.phpunit.result.cache
+.env.backup
+.phpunit.cache
+storage/*.key
+# Реквизиты оператора, словарь стоп-слов и окружения — только на сервере (в репозитории — примеры)
+/docs/legal/operator.json
+/storage/app/profanity.json
+.env.*
+!.env.example
+/storage/logs/*
+!/storage/logs/.gitignore
+# Локальные артефакты
+*.swp
+/.venv-pdf/

@@ -2,89 +2,60 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
+/** Раздел (parent_id = null) или подкатегория объявлений. */
 class Category extends Model
 {
-    protected $fillable = ['parent_id', 'name', 'slug', 'icon', 'sort'];
+    use \Illuminate\Database\Eloquent\Concerns\HasUlids;
+
+    protected $guarded = [];
+
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean'];
+    }
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(Category::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(Category::class, 'parent_id')->orderBy('sort')->orderBy('name');
+        return $this->hasMany(self::class, 'parent_id')->where('is_active', true)->orderBy('sort');
     }
 
-    public function listings(): HasMany
+    public function isRoot(): bool
     {
-        return $this->hasMany(Listing::class);
+        return $this->parent_id === null;
     }
 
-    /** Дерево категорий (корни + дети) из кэша */
+    /** Разделы с подкатегориями (кеш 10 минут, сбрасывается при сохранении). */
     public static function tree(): Collection
     {
-        return Cache::remember('categories:tree', now()->addHours(6), fn () => static::query()
-            ->whereNull('parent_id')
-            ->with('children')
-            ->orderBy('sort')->orderBy('name')
-            ->get());
+        return Cache::remember('mela.categories', 600, fn () => static::whereNull('parent_id')->where('is_active', true)
+            ->orderBy('sort')->with('children')->get());
     }
 
-    /** Число активных объявлений по корневым категориям (с учётом подкатегорий) */
-    public static function counts(): array
+    /** id самой категории и всех её подкатегорий — для выборки объявлений раздела. */
+    public function selfAndChildIds(): array
     {
-        return Cache::remember('categories:counts', now()->addMinutes(10), function () {
-            return Listing::active()
-                ->join('categories', 'categories.id', '=', 'listings.category_id')
-                ->selectRaw('coalesce(categories.parent_id, categories.id) as root_id, count(*) as cnt')
-                ->groupBy('root_id')
-                ->pluck('cnt', 'root_id')
-                ->all();
-        });
+        return $this->isRoot() ? [$this->id, ...$this->children->pluck('id')->all()] : [$this->id];
     }
 
-    public static function findBySlugCached(string $slug): ?self
+    public function url(): string
     {
-        foreach (static::tree() as $root) {
-            if ($root->slug === $slug) {
-                return $root;
-            }
-            foreach ($root->children as $child) {
-                if ($child->slug === $slug) {
-                    return $child;
-                }
-            }
-        }
-
-        return null;
-    }
-
-    /** Иконка корневой категории (из кэша дерева, без доп. запросов) */
-    public static function rootIcon(?Category $category): string
-    {
-        if (! $category) {
-            return '📦';
-        }
-
-        return static::tree()->firstWhere('id', $category->parent_id ?? $category->id)?->icon ?? '📦';
-    }
-
-    /** ID самой категории и всех её подкатегорий */
-    public function selfAndDescendantIds(): array
-    {
-        return [$this->id, ...$this->children()->pluck('id')->all()];
+        return $this->isRoot() ? route('catalog', $this->slug) : route('catalog', [$this->parent?->slug, $this->slug]);
     }
 
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('categories:tree'));
-        static::deleted(fn () => Cache::forget('categories:tree'));
+        static::saved(fn () => Cache::forget('mela.categories'));
+        static::deleted(fn () => Cache::forget('mela.categories'));
     }
 }

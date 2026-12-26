@@ -1,22 +1,16 @@
-<div class="auth panel">
+<div class="card">
     <h1>Вход</h1>
     <form wire:submit="login">
-        <div class="field">
-            <label class="label" for="email">Email</label>
-            <input id="email" type="email" class="input" wire:model="email" autocomplete="email" autofocus>
-            @error('email') <div class="error">{{ $message }}</div> @enderror
-        </div>
-        <div class="field">
-            <label class="label" for="password">Пароль</label>
-            <input id="password" type="password" class="input" wire:model="password" autocomplete="current-password">
-            @error('password') <div class="error">{{ $message }}</div> @enderror
-        </div>
-        <div class="field">
+        <x-input label="Email" name="email" type="email" wire:model.blur="email" autocomplete="email" />
+        <x-input label="Пароль" name="password" type="password" wire:model="password" autocomplete="current-password" />
+        @unless($remembered)
             <label class="check"><input type="checkbox" wire:model="remember"> Запомнить меня</label>
-        </div>
-        <button class="btn btn-primary btn-block btn-lg" wire:loading.attr="disabled">Войти</button>
+        @endunless
+        @unless($trusted)
+            <label class="check"><input type="checkbox" wire:model="trust"> Доверять этому браузеру 30 дней (не запрашивать код из письма)</label>
+        @endunless
+        <button class="btn btn-primary" type="submit" wire:loading.attr="disabled">Войти</button>
     </form>
-    <p class="muted" style="margin-top: 16px; text-align: center">
-        Нет аккаунта? <a href="{{ route('register') }}" style="color: var(--primary)">Зарегистрироваться</a>
-    </p>
+    <p class="muted small" style="margin-top:16px"><a href="{{ route('password.request') }}">Забыли пароль?</a></p>
+    <p class="muted small">Нет аккаунта? <a href="{{ route('register') }}">Зарегистрироваться</a></p>
 </div>

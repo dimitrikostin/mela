@@ -1,24 +1,20 @@
 <?php
 
-use App\Models\Listing;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
-// Архивируем объявления старше 60 дней без поднятия
-Artisan::command('listings:expire', function () {
-    $n = Listing::active()->where('bumped_at', '<', now()->subDays(60))->update(['status' => 'archived']);
-    $this->info("В архив: {$n}");
-})->purpose('Архивировать устаревшие объявления');
-
-Schedule::command('listings:expire')->daily();
-
-// Запускается из docker/entrypoint.sh: заполняет города и категории, если база пустая
-Artisan::command('mela:ensure-catalog', function () {
-    if (\App\Models\City::exists() && \App\Models\Category::exists()) {
-        $this->info('Справочники уже заполнены');
-
-        return;
-    }
-    $this->call('db:seed', ['--class' => \Database\Seeders\CatalogSeeder::class, '--force' => true]);
-    \Illuminate\Support\Facades\Cache::flush();
-})->purpose('Заполнить города и категории, если их нет');
+// Локально запускайте: php artisan schedule:work
+Schedule::command('traffic:flush')->everyMinute();
+// История нагрузки сервера для графиков в админке (Сервер)
+Schedule::command('metrics:sample')->everyTenSeconds()->withoutOverlapping(1);
+Schedule::command('vacancies:expire')->hourly();
+Schedule::command('subscriptions:renew')->hourly();
+Schedule::command('vacancies:remind')->hourly();
+Schedule::command('services:remind')->hourly();
+Schedule::command('boosts:expire')->hourly();
+Schedule::command('credits:monthly-free')->hourly();
+Schedule::command('orders:auto-confirm')->hourly();
+Schedule::command('payments:expire-pending')->hourly();
+Schedule::command('payments:robokassa-sync')->everyFiveMinutes()->withoutOverlapping();
+Schedule::command('services:refresh-order')->dailyAt('04:10');
+Schedule::command('access-log:prune')->dailyAt('04:30');
+Schedule::command('users:prune-unverified')->dailyAt('04:40');

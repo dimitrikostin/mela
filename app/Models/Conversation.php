@@ -2,69 +2,81 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Facades\Cache;
 
 class Conversation extends Model
 {
-    protected $fillable = ['listing_id', 'buyer_id', 'seller_id', 'last_message_at'];
+    use \Illuminate\Database\Eloquent\Concerns\HasUlids;
+    protected $guarded = [];
 
     protected function casts(): array
     {
-        return ['last_message_at' => 'datetime'];
+        return [
+            'contacts_shown_at' => 'datetime',
+            'last_message_at' => 'datetime',
+            'executor_locked_at' => 'datetime',
+            'customer_suspended_at' => 'datetime',
+            'executor_suspended_at' => 'datetime',
+        ];
     }
 
-    public function listing(): BelongsTo
+    public function customer(): BelongsTo
     {
-        return $this->belongsTo(Listing::class);
+        return $this->belongsTo(User::class, 'customer_id')->withTrashed()->withDefault(User::placeholder());
     }
 
-    public function buyer(): BelongsTo
+    public function executorUser(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'buyer_id');
+        return $this->belongsTo(User::class, 'executor_user_id')->withTrashed()->withDefault(User::placeholder());
     }
 
-    public function seller(): BelongsTo
+    public function executorProfile(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'seller_id');
+        return $this->belongsTo(ExecutorProfile::class)->withTrashed()
+            ->withDefault(fn (ExecutorProfile $p) => $p->forceFill(['display_name' => User::DELETED_NAME, 'status' => 'blocked', 'phone' => null]));
+    }
+
+    /** Кто-то из участников удалил аккаунт: переписка остаётся для чтения. */
+    public function partyGone(): bool
+    {
+        return ! $this->customer->exists || $this->customer->trashed() || ! $this->executorUser->exists || $this->executorUser->trashed();
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(ExecutorService::class, 'executor_service_id');
     }
 
     public function messages(): HasMany
     {
-        return $this->hasMany(Message::class);
+        return $this->hasMany(ConversationMessage::class);
     }
 
-    public function lastMessage(): HasOne
+    /** Сторона пользователя в беседе: customer, executor или null, если он не участник. */
+    public function sideOf(?User $user): ?string
     {
-        return $this->hasOne(Message::class)->latestOfMany();
+        if (! $user) {
+            return null;
+        }
+        if ($user->id === $this->customer_id) {
+            return 'customer';
+        }
+
+        return $user->id === $this->executor_user_id ? 'executor' : null;
     }
 
-    public function scopeForUser(Builder $q, int $userId): Builder
+    public static function otherSide(string $side): string
     {
-        return $q->where(fn ($w) => $w->where('buyer_id', $userId)->orWhere('seller_id', $userId));
+        return $side === 'customer' ? 'executor' : 'customer';
     }
 
-    public function hasParticipant(int $userId): bool
+    /** Беседы, видимые пользователю в его списке. */
+    public static function visibleTo(User $user)
     {
-        return $this->buyer_id === $userId || $this->seller_id === $userId;
-    }
-
-    public function otherUserId(int $me): int
-    {
-        return $this->buyer_id === $me ? $this->seller_id : $this->buyer_id;
-    }
-
-    /** Непрочитанные сообщения пользователя (для бейджа в шапке), кэш 20 сек */
-    public static function unreadCount(int $userId): int
-    {
-        return Cache::remember("unread:{$userId}", 20, fn () => Message::query()
-            ->whereNull('read_at')
-            ->where('user_id', '!=', $userId)
-            ->whereIn('conversation_id', static::forUser($userId)->select('id'))
-            ->count());
+        return static::where(fn ($q) => $q
+            ->where(fn ($w) => $w->where('customer_id', $user->id)->where('customer_status', 'active'))
+            ->orWhere(fn ($w) => $w->where('executor_user_id', $user->id)->where('executor_status', 'active')));
     }
 }
