@@ -25,7 +25,7 @@ class PaymentReceiptMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Оплата получена: счёт '.InvoiceService::number($this->payment).' — мела.рф',
+            subject: 'Оплата получена: счёт '.InvoiceService::number($this->payment).' — мена.рф',
             replyTo: config('mail.reply_to') ? [new \Illuminate\Mail\Mailables\Address(config('mail.reply_to'), config('mail.from.name'))] : [],
         );
     }

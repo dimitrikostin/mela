@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css').'?v='.(@filemtime(public_path('css/app.css')) ?: '') }}">
 </head>
 <body class="auth-page">
-<div class="auth-top"><a class="brand" href="{{ url('/') }}">мела<span>.рф</span></a></div>
+<div class="auth-top"><a class="brand" href="{{ url('/') }}">мена<span>.рф</span></a></div>
 <div style="width:100%;max-width:520px">
     <div class="card">
         <h1>Что-то пошло не так</h1>

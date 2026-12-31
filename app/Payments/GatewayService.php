@@ -93,7 +93,7 @@ class GatewayService
     /** Наименование услуги для чека: что оплачено и на каком сайте. */
     public static function receiptName(Payment|ExecutorPayment $p): string
     {
-        $site = preg_replace('/^dev\./', '', (string) parse_url((string) config('app.url'), PHP_URL_HOST)) ?: 'мела.рф';
+        $site = preg_replace('/^dev\./', '', (string) parse_url((string) config('app.url'), PHP_URL_HOST)) ?: 'мена.рф';
 
         if ($p instanceof ExecutorPayment) {
             $months = max(1, (int) $p->months);

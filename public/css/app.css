@@ -2665,7 +2665,7 @@ html:is([data-theme="neon"],[data-theme="neonnight"]) .header :is(.navbtn,.nav-h
 .rich td,.rich th{min-width:60px;outline:none}
 .editor-tbl{display:inline-flex;gap:4px;flex-wrap:wrap}
 
-/* ---- мела.рф ---- */
+/* ---- мена.рф ---- */
 .tariff-pack{border-color:var(--primary);border-width:2px}
 .re-search .re-row{display:flex;flex-wrap:wrap;gap:8px}
 .re-search .re-row select,.re-search .re-row input{flex:1 1 160px;min-width:0}

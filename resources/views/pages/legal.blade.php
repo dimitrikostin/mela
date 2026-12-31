@@ -14,7 +14,7 @@
     <div class="card legal-page" style="max-width:980px">
         <h1>Правовые документы</h1>
         <p class="muted">Все документы открываются в PDF. Нажмите на название, чтобы прочитать полный текст.</p>
-        @if(! is_file(public_path('docs/privacy-policy.pdf')))<div class="alert alert-warn">Документы мела.рф готовятся и появятся здесь до запуска сайта.</div>@endif
+        @if(! is_file(public_path('docs/privacy-policy.pdf')))<div class="alert alert-warn">Документы мена.рф готовятся и появятся здесь до запуска сайта.</div>@endif
 
         @foreach($__groups as $__g => $__keys)
             <h2 class="legal-h">{{ $__g }}</h2>

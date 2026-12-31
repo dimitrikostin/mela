@@ -5,7 +5,7 @@ namespace App\Rules;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
-/** Разрешает только российские почтовые адреса: зоны .ru, .su, .рф и перечисленные в config('мела.рф_email.domains'). */
+/** Разрешает только российские почтовые адреса: зоны .ru, .su, .рф и перечисленные в config('мена.рф_email.domains'). */
 class RuEmail implements ValidationRule
 {
     public static function isRussian(string $email): bool
@@ -22,7 +22,7 @@ class RuEmail implements ValidationRule
 
         $tld = substr($domain, strrpos($domain, '.') + 1);
 
-        // Списки правятся в админке («Почтовые домены»); пока не менялись, берутся из config('мела.рф_email')
+        // Списки правятся в админке («Почтовые домены»); пока не менялись, берутся из config('мена.рф_email')
         if (in_array($tld, \App\Support\MailDomains::get('tlds'), true)) {
             return true;
         }

@@ -138,7 +138,7 @@ class Support extends Component
             } elseif ($thread->user?->hasVerifiedEmail()) {
                 try {
                     \Illuminate\Support\Facades\Mail::to($thread->user->email)->queue(new \App\Mail\SimpleNotice(
-                        'Ответ поддержки мела.рф', 'Поддержка ответила вам',
+                        'Ответ поддержки мена.рф', 'Поддержка ответила вам',
                         'Мы ответили на ваше обращение. Прочитайте ответ в личном кабинете.', 'Открыть поддержку', route('me.support'),
                     ));
                 } catch (\Throwable $e) {

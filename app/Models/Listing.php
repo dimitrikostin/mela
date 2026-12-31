@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 
-/** Объявление мела.рф. */
+/** Объявление мена.рф. */
 class Listing extends Model
 {
     use \Illuminate\Database\Eloquent\Concerns\HasUlids;

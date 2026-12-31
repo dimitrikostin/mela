@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/** Разделы и подкатегории мела.рф. Недвижимость и работа — на квартье.рф и slonj.ru, здесь их нет. */
+/** Разделы и подкатегории мена.рф. Недвижимость и работа — на квартье.рф и slonj.ru, здесь их нет. */
 class CategorySeeder extends Seeder
 {
     public const TREE = [

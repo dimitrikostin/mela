@@ -4,7 +4,7 @@ namespace App\Support;
 
 /**
  * Списки почтовых доменов, которые администратор правит в админке («Почтовые домены»).
- * Пока список не менялся, берётся значение по умолчанию из config('мела.рф_email').
+ * Пока список не менялся, берётся значение по умолчанию из config('мена.рф_email').
  *
  *  tlds    — зоны российской почты (ru, su, рф);
  *  domains — отдельные российские почтовые сервисы вне этих зон (yandex.com);
@@ -36,7 +36,7 @@ class MailDomains
     /** Значение по умолчанию из config. @return string[] */
     public static function defaults(string $list): array
     {
-        return self::parse(implode("\n", (array) config('мела.рф_email.'.$list, [])));
+        return self::parse(implode("\n", (array) config('мена.рф_email.'.$list, [])));
     }
 
     public static function isCustom(string $list): bool

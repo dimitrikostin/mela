@@ -24,12 +24,12 @@ return [
         'inn' => env('SELLER_INN', ''),
         'status' => 'Самозанятый, плательщик налога на профессиональный доход',
         'email' => env('SELLER_EMAIL', env('MAIL_FROM_ADDRESS', '')),
-        'site' => env('SELLER_SITE', 'мела.рф'),
+        'site' => env('SELLER_SITE', 'мена.рф'),
     ],
     'pack_months' => 12,       // срок действия неиспользованных разовых пакетов, месяцев
 
     // Вход в админку: отдельный домен и разрешённые IP. Значения из .env важнее настроек в админке
-    // (на случай, если доступ к админке потерян): ADMIN_HOST=admin.мела.рф, ADMIN_IPS="1.2.3.4 5.6.7.0/24".
+    // (на случай, если доступ к админке потерян): ADMIN_HOST=admin.мена.рф, ADMIN_IPS="1.2.3.4 5.6.7.0/24".
     'admin_host' => env('ADMIN_HOST'),
     'admin_ips' => env('ADMIN_IPS'),
 

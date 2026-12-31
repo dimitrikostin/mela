@@ -27,7 +27,7 @@ class MailDomain implements ValidationRule
 
     public static function acceptsMail(string $domain): bool
     {
-        if (! config('мела.рф_email.check_dns', true) || ! function_exists('checkdnsrr')) {
+        if (! config('мена.рф_email.check_dns', true) || ! function_exists('checkdnsrr')) {
             return true;
         }
 
@@ -46,7 +46,7 @@ class MailDomain implements ValidationRule
     /** Похожий популярный домен, если $domain похож на опечатку в нём (gail.ru → mail.ru, yandex.ry → yandex.ru). */
     public static function typoOf(string $domain): ?string
     {
-        if (in_array($domain, self::POPULAR, true) || in_array($domain, self::REAL, true) || in_array($domain, (array) config('мела.рф_email.typo_ignore', []), true)) {
+        if (in_array($domain, self::POPULAR, true) || in_array($domain, self::REAL, true) || in_array($domain, (array) config('мена.рф_email.typo_ignore', []), true)) {
             return null;
         }
         foreach (self::POPULAR as $p) {

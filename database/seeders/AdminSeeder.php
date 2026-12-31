@@ -17,7 +17,7 @@ class AdminSeeder extends Seeder
         $password = env('ADMIN_PASSWORD');
 
         // Если ADMIN_EMAIL не задан или пуст — локально берём admin@mela.local
-        $email = env('ADMIN_EMAIL') ?: ($local ? 'admin@mela.local' : 'admin@mela.ru');
+        $email = env('ADMIN_EMAIL') ?: ($local ? 'admin@mela.local' : 'admin@xn--80ajuf.xn--p1ai');
 
         if ($password) {
             $hash = Hash::make($password);

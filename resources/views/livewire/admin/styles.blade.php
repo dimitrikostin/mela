@@ -6,10 +6,10 @@
 
     <div class="card" style="max-width:980px;margin-bottom:18px">
         <h2 style="margin-top:0">Логотипы</h2>
-        <p class="muted small" style="margin-top:-6px">В шапке — небольшой символ рядом с названием мела.рф. В подвале — крупный логотип с надписью, он заменяет текстовое название. Пока файл не загружен, на сайте остаётся текст.</p>
+        <p class="muted small" style="margin-top:-6px">В шапке — небольшой символ рядом с названием мена.рф. В подвале — крупный логотип с надписью, он заменяет текстовое название. Пока файл не загружен, на сайте остаётся текст.</p>
         <form wire:submit="saveLogos">
             <div class="grid grid-2">
-                @foreach (['header' => ['logoHeader', 'logoHeaderH', 'Символ для шапки', 'Квадратный или почти квадратный знак без надписи.'], 'footer' => ['logoFooter', 'logoFooterH', 'Логотип для подвала', 'Символ с надписью мела.рф под ним.'], 'doc' => ['logoDoc', 'logoDocH', 'Логотип для документов', 'В счёте-квитанции (PDF, в кабинете и в письме об оплате). Не загружен — берётся логотип подвала. Лучше PNG: SVG в PDF рисуется упрощённо.']] as $__slot => [$__f, $__hf, $__l, $__hint])
+                @foreach (['header' => ['logoHeader', 'logoHeaderH', 'Символ для шапки', 'Квадратный или почти квадратный знак без надписи.'], 'footer' => ['logoFooter', 'logoFooterH', 'Логотип для подвала', 'Символ с надписью мена.рф под ним.'], 'doc' => ['logoDoc', 'logoDocH', 'Логотип для документов', 'В счёте-квитанции (PDF, в кабинете и в письме об оплате). Не загружен — берётся логотип подвала. Лучше PNG: SVG в PDF рисуется упрощённо.']] as $__slot => [$__f, $__hf, $__l, $__hint])
                     <div class="field">
                         <label for="lg-{{ $__slot }}">{{ $__l }}</label>
                         <div class="logo-prev logo-prev-{{ $__slot }}">
@@ -18,7 +18,7 @@
                             @elseif($this->{$__f})
                                 <span class="muted small">SVG проверится при сохранении</span>
                             @else
-                                <span class="brand">мела<span>.рф</span></span>
+                                <span class="brand">мена<span>.рф</span></span>
                             @endif
                         </div>
                         <input id="lg-{{ $__slot }}" type="file" wire:model="{{ $__f }}" accept=".png,.svg,image/png,image/svg+xml">
@@ -27,7 +27,7 @@
                         <p class="muted small">{{ $__hint }} PNG с прозрачным фоном или SVG, до 1 МБ.</p>
                         <label for="lgh-{{ $__slot }}" class="small">Высота{{ $__slot === 'doc' ? ' в документе' : ' на сайте' }}: {{ $this->{$__hf} }} px</label>
                         <input id="lgh-{{ $__slot }}" type="range" min="{{ \App\Support\Logo::SLOTS[$__slot]['min'] }}" max="{{ \App\Support\Logo::SLOTS[$__slot]['max'] }}" step="2" wire:model.live="{{ $__hf }}" style="width:100%">
-                        @if($logoSaved[$__slot])<button type="button" class="btn btn-ghost btn-sm" wire:click="removeLogo('{{ $__slot }}')" data-confirm="Удалить логотип? На его месте будет текст мела.рф.">Удалить</button>@endif
+                        @if($logoSaved[$__slot])<button type="button" class="btn btn-ghost btn-sm" wire:click="removeLogo('{{ $__slot }}')" data-confirm="Удалить логотип? На его месте будет текст мена.рф.">Удалить</button>@endif
                     </div>
                 @endforeach
             </div>

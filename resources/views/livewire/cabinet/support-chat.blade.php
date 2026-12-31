@@ -9,7 +9,7 @@
              x-on:support-sent.window="setTimeout(() => $el.scrollTop = $el.scrollHeight, 120)">
             @forelse($messages as $m)
                 <div class="msg {{ $m->is_admin ? '' : 'mine' }}" wire:key="m{{ $m->id }}">
-                    <div class="msg-who">{{ $m->is_admin ? 'Поддержка мела.рф' : 'Вы' }}</div>
+                    <div class="msg-who">{{ $m->is_admin ? 'Поддержка мена.рф' : 'Вы' }}</div>
                     @if($m->vacancy)
                         <div class="msg-vac">📌 Вакансия:
                             @if($m->vacancy->trashed())

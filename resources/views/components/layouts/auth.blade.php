@@ -18,7 +18,7 @@
 </head>
 <body class="auth-page">
 <div class="auth-top">
-    <a class="brand" href="{{ route('home') }}">@if($__logoH = \App\Support\Logo::url('header'))<img class="brand-logo" src="{{ $__logoH }}" alt="" style="height:{{ \App\Support\Logo::height('header') }}px">@endif мела<span>.рф</span></a>
+    <a class="brand" href="{{ route('home') }}">@if($__logoH = \App\Support\Logo::url('header'))<img class="brand-logo" src="{{ $__logoH }}" alt="" style="height:{{ \App\Support\Logo::height('header') }}px">@endif мена<span>.рф</span></a>
     <div class="actions" style="gap:8px">@include('partials.theme-switcher')</div>
 </div>
 

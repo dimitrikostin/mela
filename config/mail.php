@@ -18,7 +18,7 @@ return [
     // Адрес для ответов на системные письма (обычно ящик поддержки). Пусто — ответы идут на адрес отправителя.
     'reply_to' => env('MAIL_REPLY_TO'),
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'noreply@xn--80ajsc.xn--p1ai'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Мела')),
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@xn--80ajuf.xn--p1ai'),
+        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Мена')),
     ],
 ];

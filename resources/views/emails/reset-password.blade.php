@@ -1,5 +1,5 @@
 @php $p = \App\Support\MailPalettes::current(); @endphp
-<x-mail.service label="Восстановление пароля" preheader="Ссылка для смены пароля на мела.рф">
+<x-mail.service label="Восстановление пароля" preheader="Ссылка для смены пароля на мена.рф">
     <p style="margin:0 0 4px;font-size:16px;line-height:25px;">Мы получили запрос на смену пароля для аккаунта <b>{{ $email }}</b>. Нажмите кнопку и задайте новый пароль.</p>
     <x-mail.button :url="$url">Сменить пароль</x-mail.button>
     <p style="margin:16px 0 0;">Ссылка действует {{ $minutes }} минут и срабатывает один раз.</p>

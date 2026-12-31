@@ -11,5 +11,5 @@
         </tr></table>
     </td></tr></table>
     <p style="margin:0;">Введите его на странице входа. Код действует {{ $minutes }} минут.</p>
-    <p style="margin:16px 0 0;font-size:14px;line-height:22px;color:{{ $p['muted'] }};">Если вы не входили на мела.рф, кто-то знает ваш пароль — смените его в настройках аккаунта.</p>
+    <p style="margin:16px 0 0;font-size:14px;line-height:22px;color:{{ $p['muted'] }};">Если вы не входили на мена.рф, кто-то знает ваш пароль — смените его в настройках аккаунта.</p>
 </x-mail.service>

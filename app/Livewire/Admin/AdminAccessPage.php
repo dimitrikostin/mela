@@ -39,7 +39,7 @@ class AdminAccessPage extends Component
     {
         $host = strtolower(trim(preg_replace('~^https?://~i', '', $this->host), " /\t\n\r"));
         if ($host !== '' && ! preg_match('/^[a-z0-9.-]+\.[a-z0-9-]+$/', $host)) {
-            $this->addError('host', 'Укажите домен без http и пути, например admin.мела.рф');
+            $this->addError('host', 'Укажите домен без http и пути, например admin.мена.рф');
 
             return;
         }

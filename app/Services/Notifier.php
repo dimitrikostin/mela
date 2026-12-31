@@ -36,7 +36,7 @@ class Notifier
         RateLimiter::hit($key, 60);
 
         try {
-            Mail::to($user->email)->queue(new SimpleNotice($title.' — мела.рф', $title, $body, $action, $url ?: route('me.notifications')));
+            Mail::to($user->email)->queue(new SimpleNotice($title.' — мена.рф', $title, $body, $action, $url ?: route('me.notifications')));
         } catch (\Throwable $e) {
             report($e); // сбой почты не должен ломать действие пользователя
         }

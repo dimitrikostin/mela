@@ -161,7 +161,7 @@ class Styles extends Component
         abort_unless(isset(Logo::SLOTS[$slot]), 404);
         Logo::remove($slot);
         AdminAuditLog::create(['admin_id' => auth()->id(), 'action' => 'logo.remove', 'subject_type' => 'site', 'subject_id' => 'logo', 'details' => ['slot' => $slot]]);
-        $this->ok('Логотип удалён: на его месте снова текст мела.рф.');
+        $this->ok('Логотип удалён: на его месте снова текст мена.рф.');
     }
 
     public function render()

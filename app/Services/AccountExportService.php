@@ -259,7 +259,7 @@ class AccountExportService
 
     private function readme(User $user, array $formats, int $photos): string
     {
-        $site = config('app.name', 'мела.рф');
+        $site = config('app.name', 'мена.рф');
 
         return "Выгрузка данных аккаунта на {$site}\n"
             .'Сформирована: '.now()->format('d.m.Y H:i')."\n\n"

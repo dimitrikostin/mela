@@ -9,7 +9,7 @@
              x-on:support-sent.window="setTimeout(() => $el.scrollTop = $el.scrollHeight, 120)">
             @forelse($messages as $m)
                 <div class="msg {{ $m->is_admin ? '' : 'mine' }}" wire:key="m{{ $m->id }}">
-                    <div class="msg-who">{{ $m->is_admin ? 'Поддержка мела.рф' : 'Вы' }}</div>
+                    <div class="msg-who">{{ $m->is_admin ? 'Поддержка мена.рф' : 'Вы' }}</div>
                     @if($m->subject_title)<div class="msg-vac">📌 {{ \App\Livewire\Me\SupportChat::SUBJECT_LABELS[$m->subject_type] ?? 'Тема' }}: «{{ $m->subject_title }}»</div>@endif
                     @if($m->image_path)<img class="msg-img chat-zoom" src="{{ route('support.image', $m) }}" data-src="{{ route('support.image', $m) }}" alt="Скриншот" loading="lazy" tabindex="0" role="button" title="Нажмите, чтобы увеличить">@endif
                     {!! \App\Support\SupportTemplates::render((string) $m->body) !!}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Технические работы — мела.рф</title>
+<title>Технические работы — мена.рф</title>
 <style>
 :root{--bg:#f6f4fb;--card:#fff;--fg:#1d1b26;--mut:#6b6880;--acc:#6d4bd1;--line:#e3dff0}
 @media (prefers-color-scheme:dark){:root{--bg:#17151f;--card:#201d2b;--fg:#e9e6f2;--mut:#a29eb8;--acc:#a68cf0;--line:#322e42}}
@@ -21,7 +21,7 @@ p{margin:0 0 10px;color:var(--mut)}
 </head>
 <body>
 <main>
-    <div class="logo">мела<span>.рф</span></div>
+    <div class="logo">мена<span>.рф</span></div>
     @if($image)<img class="pic" src="{{ $image }}" alt="">@endif
     <h1>Ведутся технические работы</h1>
     <p>{{ $message ?: 'Мы обновляем сайт, чтобы он работал лучше. Возвращайтесь скоро.' }}</p>

@@ -11,7 +11,7 @@
     td.k { width: 32%; background: #f3f3f3; color: #333; }
     .rec { font-size: 8.5pt; color: #555; margin: 8pt 0 2pt; }
 </style></head><body>
-<h1>Ваши данные на {{ config('app.name', 'мела.рф') }}</h1>
+<h1>Ваши данные на {{ config('app.name', 'мена.рф') }}</h1>
 <p class="muted">Сформировано {{ $at->format('d.m.Y H:i') }} · аккаунт {{ $user->email }}@if($photoCount) · изображений в архиве: {{ $photoCount }}@endif</p>
 <p class="muted">Полные данные в машиночитаемом виде — в папке «Таблицы» архива. Длинные записи в этом файле показаны полностью, но не более 500 записей в разделе.</p>
 

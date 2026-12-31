@@ -83,7 +83,7 @@
 
         <h3>Адреса для технических настроек магазина</h3>
         <p class="muted small">Метод отсылки данных — GET или POST, оба принимаются. Оплату подтверждает только Result URL (подпись паролем №2) или запрос статуса; Success URL лишь показывает покупателю итог.</p>
-        @if(config('services.robokassa.own_callbacks'))<p class="small alert alert-info">Этот сайт передаёт свои адреса возврата в каждом запросе (ResultUrl2, SuccessUrl2, FailUrl2). В технических настройках магазина Robokassa оставьте адреса <b>боевого</b> сайта (https://мела.рф/payments/robokassa/…), эти вписывать не нужно.</p>@endif
+        @if(config('services.robokassa.own_callbacks'))<p class="small alert alert-info">Этот сайт передаёт свои адреса возврата в каждом запросе (ResultUrl2, SuccessUrl2, FailUrl2). В технических настройках магазина Robokassa оставьте адреса <b>боевого</b> сайта (https://мена.рф/payments/robokassa/…), эти вписывать не нужно.</p>@endif
         <table class="table small">
             <tr><td>Result URL</td><td><code>{{ route('robokassa.result') }}</code></td></tr>
             <tr><td>Success URL</td><td><code>{{ route('robokassa.success') }}</code></td></tr>

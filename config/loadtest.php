@@ -6,5 +6,5 @@ return [
     'enabled' => (bool) env('LOADTEST_ENABLED', false),
     'token' => (string) env('LOADTEST_TOKEN', ''),
     // Все тестовые адреса оканчиваются на этот домен (русский домен нужен, чтобы пользователи считались заказчиками)
-    'domain' => 'lt.мела.рф',
+    'domain' => 'lt.мена.рф',
 ];

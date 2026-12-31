@@ -1,9 +1,9 @@
-{{-- Единое оформление писем мела.рф (тема «Неон», вариант B) --}}
+{{-- Единое оформление писем мена.рф (тема «Неон», вариант B) --}}
 @props(['preheader' => '', 'label' => ''])
 @php
     $p = \App\Support\MailPalettes::current();
     $f = "Manrope,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-    $host = parse_url(config('app.url'), PHP_URL_HOST) ?: 'мела.рф';
+    $host = parse_url(config('app.url'), PHP_URL_HOST) ?: 'мена.рф';
 @endphp
 <!doctype html>
 <html lang="ru" xmlns="http://www.w3.org/1999/xhtml">

@@ -9,7 +9,7 @@
         <form wire:submit="save">
             <div class="field">
                 <label for="aa-host">Домен админки</label>
-                <input id="aa-host" class="input" wire:model="host" placeholder="admin.мела.рф" autocomplete="off" @disabled($envHost !== '')>
+                <input id="aa-host" class="input" wire:model="host" placeholder="admin.мена.рф" autocomplete="off" @disabled($envHost !== '')>
                 @error('host')<div class="err">{{ $message }}</div>@enderror
                 <p class="muted small">Пусто — админка открывается на любом домене сайта. Домен должен указывать на сервер и быть в настройках nginx и сертификата. Сейчас вы на <b>{{ $myHost }}</b>.
                     @if($envHost !== '')<br><b>Задан в .env (ADMIN_HOST={{ $envHost }})</b> — меняется только там.@endif</p>

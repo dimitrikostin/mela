@@ -1,5 +1,5 @@
 /* ==========================================================================
-   мела.рф — оформление по образцу dom.com.cy (раскладка, размеры, отступы).
+   мена.рф — оформление по образцу dom.com.cy (раскладка, размеры, отступы).
    Своя нейтральная палитра (белый фон, серые панели, почти чёрный текст); из темы slonj берётся
    только акцентный цвет --primary. Правила с html body и !important перебивают оформление тем slonj
    (у некоторых тем тёмная шапка и свой герой). В тёмном режиме палитра берётся из темы.
@@ -375,7 +375,7 @@ html body .topbar .tswitch[aria-checked="true"] .tsw-moon{color:#fff}
 @media (max-width:1100px){.kv-home-top{grid-template-columns:1fr}.kv-filters-home .kv-frow-1,.kv-filters-home .kv-frow-2{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.kv-filters-home .kv-frow-1,.kv-filters-home .kv-frow-2{grid-template-columns:1fr}}
 
-/* ---------- мела.рф: разделы на главной, подкатегории в каталоге ---------- */
+/* ---------- мена.рф: разделы на главной, подкатегории в каталоге ---------- */
 .mc-frow-home{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.6fr)}
 .mc-frow-1{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
 .mc-frow-2{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr);margin-top:12px}

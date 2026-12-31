@@ -26,7 +26,7 @@ class MailTest extends Command
 
         try {
             Mail::to($this->argument('to'))->send(new SimpleNotice(
-                'Проверка почты мела.рф', 'Тестовое письмо',
+                'Проверка почты мена.рф', 'Тестовое письмо',
                 'Если вы видите это письмо, отправка с сайта настроена верно.', 'Открыть сайт', url('/'),
             ));
         } catch (\Throwable $e) {

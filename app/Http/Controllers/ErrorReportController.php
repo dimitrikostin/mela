@@ -40,7 +40,7 @@ class ErrorReportController extends Controller
                     route('admin.errors', ['open' => $report->id], false));
 
                 if ($mail = config('slonj.errors.notify_email')) {
-                    Mail::to($mail)->queue(new SimpleNotice('Ошибка на мела.рф', 'Пользователь сообщил об ошибке',
+                    Mail::to($mail)->queue(new SimpleNotice('Ошибка на мена.рф', 'Пользователь сообщил об ошибке',
                         $report->shortClass().': '.mb_substr((string) $report->message, 0, 300), 'Открыть в админке', route('admin.errors', ['open' => $report->id])));
                 }
             } catch (\Throwable $e) {

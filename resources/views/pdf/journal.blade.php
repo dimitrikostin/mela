@@ -3,7 +3,7 @@
 <style>td, th { font-size: 8.5px; } th { font-size: 8.5px; }</style></head>
 <body>
 <h1>{{ $title }}</h1>
-<div class="muted">Сайт мела.рф{{ '' }}@if($operator !== ''), оператор: {{ $operator }}@endif · период: {{ $periodLabel }} · записей: {{ $total }} · сформирован {{ now()->format('d.m.Y H:i') }}</div>
+<div class="muted">Сайт мена.рф{{ '' }}@if($operator !== ''), оператор: {{ $operator }}@endif · период: {{ $periodLabel }} · записей: {{ $total }} · сформирован {{ now()->format('d.m.Y H:i') }}</div>
 @if($truncated)<p class="muted small">В файл попали первые {{ count($rows) }} записей из {{ $total }}: сузьте период.</p>@endif
 
 <table style="margin-top:10px">

@@ -107,7 +107,7 @@ class SiteSettings
 
     // ---- Вход в админку: отдельный домен и разрешённые IP ----
 
-    /** Домен админки (например admin.мела.рф). Пусто — админка открывается на любом домене сайта. .env ADMIN_HOST важнее настройки. */
+    /** Домен админки (например admin.мена.рф). Пусто — админка открывается на любом домене сайта. .env ADMIN_HOST важнее настройки. */
     public static function adminHost(): string
     {
         $h = (string) (config('slonj.admin_host') ?: self::get('admin_host', ''));

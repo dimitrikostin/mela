@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\IpUtils;
  *   php artisan admin:access                      — показать домен и список IP
  *   php artisan admin:access --add-ip=1.2.3.4     — добавить IP (или сеть 1.2.3.0/24)
  *   php artisan admin:access --remove-ip=1.2.3.4  — убрать IP
- *   php artisan admin:access --host=admin.мела.рф — задать домен админки (--host=off — убрать)
+ *   php artisan admin:access --host=admin.мена.рф — задать домен админки (--host=off — убрать)
  *   php artisan admin:access --clear-ips          — снять ограничение по IP (админка с любых адресов)
  */
 class AdminAccess extends Command

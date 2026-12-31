@@ -69,7 +69,7 @@
 </div>
 <header class="header" id="site-header">
     <div class="container header-in">
-        <a class="brand" href="{{ route('home') }}">@if($__logoH = \App\Support\Logo::url('header'))<img class="brand-logo" src="{{ $__logoH }}" alt="" style="height:{{ \App\Support\Logo::height('header') }}px">@endif мела<span>.рф</span></a>
+        <a class="brand" href="{{ route('home') }}">@if($__logoH = \App\Support\Logo::url('header'))<img class="brand-logo" src="{{ $__logoH }}" alt="" style="height:{{ \App\Support\Logo::height('header') }}px">@endif мена<span>.рф</span></a>
         <span class="header-sp"></span>
         <form class="hd-search" method="GET" action="{{ route('listing.find') }}" role="search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -95,9 +95,9 @@
         <div class="footer-grid">
             <div>
                 @if($__logoF = \App\Support\Logo::url('footer'))
-                    <a class="brand-logo-foot" href="{{ route('home') }}"><img src="{{ $__logoF }}" alt="мела.рф" style="height:{{ \App\Support\Logo::height('footer') }}px"></a>
+                    <a class="brand-logo-foot" href="{{ route('home') }}"><img src="{{ $__logoF }}" alt="мена.рф" style="height:{{ \App\Support\Logo::height('footer') }}px"></a>
                 @else
-                    <a class="brand" href="{{ route('home') }}">мела<span>.рф</span></a>
+                    <a class="brand" href="{{ route('home') }}">мена<span>.рф</span></a>
                 @endif
                 <p class="small" style="max-width:340px;margin-top:12px">Доска объявлений: вещи, техника, транспорт, товары для дома и детей, животные и услуги. Связь с продавцом — в чате на сайте.</p>
             </div>
@@ -128,7 +128,7 @@
             <a href="{{ route('tariffs') }}">Тарифы</a>
             @if(\App\Support\Blog::hasPosts())<a href="{{ route('blog.index') }}">Блог</a>@endif
         </div>
-        <div class="footer-bottom">© {{ date('Y') }} мела.рф <span class="footer-credit">· <a href="{{ route('credits') }}">Материалы и благодарности</a></span></div>
+        <div class="footer-bottom">© {{ date('Y') }} мена.рф <span class="footer-credit">· <a href="{{ route('credits') }}">Материалы и благодарности</a></span></div>
     </div>
 </footer>
 

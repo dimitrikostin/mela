@@ -89,7 +89,7 @@ class AdLinks extends Component
 
         $target = AdLink::normalizeTarget($this->target);
         if ($target === false) {
-            $this->addError('target', 'Укажите страницу этого сайта, например /snyat или https://мела.рф/kupit. Личный кабинет и админка не подходят.');
+            $this->addError('target', 'Укажите страницу этого сайта, например /snyat или https://мена.рф/kupit. Личный кабинет и админка не подходят.');
             return;
         }
 

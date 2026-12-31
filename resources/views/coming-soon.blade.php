@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>мела.рф — скоро запуск</title>
+<title>мена.рф — скоро запуск</title>
 <meta name="description" content="Доска объявлений: вещи, техника, транспорт и услуги. Скоро запуск.">
 <style>
 :root{
@@ -110,7 +110,7 @@ footer{padding:36px 0 44px;color:var(--mut);font-size:14px;text-align:center}
 <body>
 <div class="wrap">
     <header class="top">
-        <div class="logo">мела<span>.рф</span></div>
+        <div class="logo">мена<span>.рф</span></div>
         <div class="soon"><i></i>{{ $launch ?: 'Скоро запуск' }}</div>
     </header>
 
@@ -248,7 +248,7 @@ footer{padding:36px 0 44px;color:var(--mut);font-size:14px;text-align:center}
         </section>
     </main>
 
-    <footer>© {{ date('Y') }} мела.рф · Шрифт TD Afisha © <a style="color:inherit" href="https://tektovdmitry.ru/" target="_blank" rel="noopener">Tektov Dmitry</a></footer>
+    <footer>© {{ date('Y') }} мена.рф · Шрифт TD Afisha © <a style="color:inherit" href="https://tektovdmitry.ru/" target="_blank" rel="noopener">Tektov Dmitry</a></footer>
 </div>
 @if(empty(session('slj_visit')['js'] ?? null))
 <script>try{fetch('{{ route('visit.ok') }}',{method:'POST',keepalive:true,credentials:'same-origin',headers:{'X-CSRF-TOKEN':'{{ csrf_token() }}','X-Requested-With':'XMLHttpRequest'}})}catch(e){}</script>
